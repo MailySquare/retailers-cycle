@@ -1,0 +1,2 @@
+\set ON_ERROR_STOP on
+\copy (SELECT id, name, parent_id FROM retailer_project.retailers ORDER BY id) TO 'retailers_export.csv' WITH (FORMAT csv, HEADER true, DELIMITER ';', ENCODING 'UTF8')

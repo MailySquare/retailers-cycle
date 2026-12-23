@@ -1,0 +1,8 @@
+\set ON_ERROR_STOP on
+BEGIN;
+CALL retailer_project.prepare_retailers_csv();
+-- Измените путь здесь. Для CSV без заголовка уберите HEADER true.
+-- Для файла с запятыми поменяйте DELIMITER на ','.
+\copy pg_temp.retailer_csv_input (id_text, name_text, parent_text) FROM 'retailers_sample.csv' WITH (FORMAT csv, HEADER true, DELIMITER ';', ENCODING 'UTF8')
+SELECT * FROM retailer_project.import_retailers_csv();
+COMMIT;
